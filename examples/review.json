@@ -1,0 +1,87 @@
+{
+  "after_count": 28,
+  "allowed": [
+    "Mirror"
+  ],
+  "before_count": 28,
+  "format": "edit-fence/report/1",
+  "frame": 1,
+  "objects": [
+    {
+      "after": {
+        "boundary": 0,
+        "edges": 1680,
+        "faces": 818,
+        "flat": 0,
+        "loose": 0,
+        "overused": 0,
+        "vertices": 864,
+        "winding": 0,
+        "wire": 0
+      },
+      "before": {
+        "boundary": 0,
+        "edges": 1680,
+        "faces": 818,
+        "flat": 0,
+        "loose": 0,
+        "overused": 0,
+        "vertices": 864,
+        "winding": 0,
+        "wire": 0
+      },
+      "changed": [
+        "transform"
+      ],
+      "delta_xyz": [
+        -0.32,
+        -0.42,
+        0.38
+      ],
+      "name": "Front wheel",
+      "outside_scope": true,
+      "review": [
+        "Outside allowed selection"
+      ],
+      "state": "changed"
+    },
+    {
+      "after": {
+        "boundary": 4,
+        "edges": 12,
+        "faces": 5,
+        "flat": 0,
+        "loose": 0,
+        "overused": 0,
+        "vertices": 8,
+        "winding": 0,
+        "wire": 0
+      },
+      "before": {
+        "boundary": 0,
+        "edges": 12,
+        "faces": 6,
+        "flat": 0,
+        "loose": 0,
+        "overused": 0,
+        "vertices": 8,
+        "winding": 0,
+        "wire": 0
+      },
+      "changed": [
+        "geometry"
+      ],
+      "delta_xyz": null,
+      "name": "Mirror",
+      "outside_scope": false,
+      "review": [
+        "Boundary edges: 0 → 4"
+      ],
+      "state": "changed"
+    }
+  ],
+  "review_count": 2,
+  "scene": "Pocket GT",
+  "unchanged": 26,
+  "view_layer": "ViewLayer"
+}
