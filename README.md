@@ -2,7 +2,9 @@
 
 **Did a paint change move a vertex?** Edit Fence lets you choose which meshes may change and what kind of edit you intend to make. It compares the result against the original and flags unexpected changes and new mesh defects. It works locally for hand edits, procedural scripts and coding agents working on copies.
 
-**Preview · 0.2.0** · Tested in Blender 5.0.0 on macOS · [Testing and contributions](CONTRIBUTING.md)
+[**Download Edit Fence 0.2.0 for Blender**](https://github.com/ethanbakerhunt-prog/edit-fence/releases/download/v0.2.0/edit_fence-0.2.0.zip) · [Installation](#use-it-on-your-own-scenes) · [Report an issue](https://github.com/ethanbakerhunt-prog/edit-fence/issues/new) · [Contribute](CONTRIBUTING.md)
+
+Preview release tested in Blender 5.0.0 on macOS. Keep the downloaded ZIP intact and select it in **Preferences → Get Extensions → Install from Disk**.
 
 | Before | After |
 | :---: | :---: |
@@ -11,6 +13,18 @@
 In this example, only **Mirror** was meant to change. Edit Fence finds four new boundary edges on the mirror and a moved **Front wheel** outside the selection. The other 26 meshes are unchanged. [See the JSON report](examples/review.json).
 
 [See the comparison in Blender’s sidebar](examples/sidebar.png)
+
+## A regression this release catches
+
+A mesh was selected for repainting. In the first version, changing its material **and moving a vertex** produced zero warnings because the object was editable. The new **Materials only** rule checks what changed inside that same object.
+
+| Controlled edit | Objects needing review |
+| --- | ---: |
+| Assign a different material | 0 |
+| Also displace one vertex on the same mesh | 1 |
+| Also move a second, unselected object | 2 |
+
+Both private test scenes produced these results. The larger scene had 393 mesh objects and 2,592,445 polygons. These were controlled tests on copies. [Reproduce the first two steps with a cube](#choose-a-rule) or inspect [the regression test](tests/test_engine.py).
 
 ## Try it without installing anything into Blender
 
@@ -88,6 +102,12 @@ The checker runs locally. It reads the active view layer and frees each temporar
 - This version does not compare shader graphs, missing textures, normals stored as attributes, self-intersections, aesthetic quality or arbitrary damage within the allowed part. It can report changed UVs without telling you whether the new mapping is better.
 - Running the scan is synchronous. Very dense scenes may pause Blender temporarily. The extension uses Blender's bundled NumPy and needs no network credentials.
 
+## Verification and next steps
+
+The 0.2.0 preview passed 13 standalone Python tests, 23 installed-extension tests and three command-line comparisons on macOS. [GitHub Actions](https://github.com/ethanbakerhunt-prog/edit-fence/actions) runs the standalone checks. The full suite below requires Blender.
+
+The next priority is to help artists locate the affected region within a large mesh. Reports of missed changes and false alarms are particularly useful. Please include the rule, Blender version and minimal reproduction steps. Keep private scenes and identifying details out of reports.
+
 ## Development
 
 ```sh
@@ -95,7 +115,7 @@ python3 verify.py
 python3 preview.py --background
 ```
 
-On macOS, double-click `Check-and-Preview.command` to run verification, check the background preview and open the disposable demo if both succeed. For just the comparison rules without Blender, run `python3 -m unittest discover -s tests -v`.
+On macOS, run `zsh Check-and-Preview.command` to run verification, check the background preview and open the disposable demo if both succeed. For just the comparison rules without Blender, run `python3 -m unittest discover -s tests -v`.
 
 The verifier runs the standalone comparison tests, then builds and validates the extension, installs the ZIP into temporary Blender preferences, runs the integration tests, checks the two-file and identical-file examples, and confirms neither input changed. The final ZIP goes in `dist/`. The preview command above also works on a headless machine.
 
