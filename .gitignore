@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.blend[0-9]*
+*.blend@
+*.blend
+!examples/before.blend
+!examples/after.blend
+MAC_HANDOFF.md
+private/
+*.ef.json
+*.report.json
+dist/
+build/
+.venv/
